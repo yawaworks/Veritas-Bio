@@ -9,6 +9,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import androidx.navigation.NavType
 import com.veritasbio.app.ui.screens.*
+import com.veritasbio.app.viewmodel.MediBotViewModel
 import com.veritasbio.app.viewmodel.MediScanViewModel
 
 object Routes {
@@ -17,6 +18,7 @@ object Routes {
     const val MEDICINE_DETAIL = "medicine_detail/{medicineId}"
     const val ADD_REMINDER = "add_reminder/{medicineId}"
     const val REMINDERS = "reminders"
+    const val CHAT = "chat"
 
     fun medicineDetail(id: Long) = "medicine_detail/$id"
     fun addReminder(id: Long) = "add_reminder/$id"
@@ -25,6 +27,7 @@ object Routes {
 @Composable
 fun VeritasBioNavGraph(navController: NavHostController = rememberNavController()) {
     val viewModel: MediScanViewModel = viewModel()
+    val mediBotViewModel: MediBotViewModel = viewModel()
 
     NavHost(navController = navController, startDestination = Routes.HOME) {
 
@@ -33,7 +36,8 @@ fun VeritasBioNavGraph(navController: NavHostController = rememberNavController(
                 viewModel = viewModel,
                 onScanClick = { navController.navigate(Routes.SCAN) },
                 onRemindersClick = { navController.navigate(Routes.REMINDERS) },
-                onMedicineClick = { id -> navController.navigate(Routes.medicineDetail(id)) }
+                onMedicineClick = { id -> navController.navigate(Routes.medicineDetail(id)) },
+                onChatClick = { navController.navigate(Routes.CHAT) }
             )
         }
 
@@ -77,6 +81,13 @@ fun VeritasBioNavGraph(navController: NavHostController = rememberNavController(
         composable(Routes.REMINDERS) {
             RemindersScreen(
                 viewModel = viewModel,
+                onBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(Routes.CHAT) {
+            ChatScreen(
+                viewModel = mediBotViewModel,
                 onBack = { navController.popBackStack() }
             )
         }

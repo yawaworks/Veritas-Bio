@@ -6,6 +6,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CameraAlt
+import androidx.compose.material.icons.filled.Chat
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -22,7 +23,8 @@ fun HomeScreen(
     viewModel: MediScanViewModel,
     onScanClick: () -> Unit,
     onRemindersClick: () -> Unit,
-    onMedicineClick: (Long) -> Unit
+    onMedicineClick: (Long) -> Unit,
+    onChatClick: () -> Unit
 ) {
     val medicines by viewModel.medicines.collectAsState(initial = emptyList())
 
@@ -47,6 +49,17 @@ fun HomeScreen(
                 Icon(Icons.Default.Notifications, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
                 Text("View Reminders")
+            }
+
+            Spacer(Modifier.height(8.dp))
+
+            OutlinedButton(
+                onClick = onChatClick,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Icon(Icons.Default.Chat, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text("Ask MediBot")
             }
 
             Spacer(Modifier.height(16.dp))

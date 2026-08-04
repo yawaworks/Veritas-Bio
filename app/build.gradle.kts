@@ -65,6 +65,11 @@ dependencies {
     implementation("androidx.camera:camera-lifecycle:$cameraxVersion")
     implementation("androidx.camera:camera-view:$cameraxVersion")
 
+    // MediaPipe LLM Inference (MediBot — on-device Gemma 3, zero network calls).
+    // Check the current release on Maven Central before syncing; the GenAI
+    // task API on this artifact has moved fast across versions.
+    implementation("com.google.mediapipe:tasks-genai:0.10.24")
+
     // Coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
 
