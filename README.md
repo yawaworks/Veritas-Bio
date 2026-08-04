@@ -129,4 +129,4 @@ app/src/main/java/com/veritasbio/app/
 
 ## License
 
-Not yet decided — pick one before this goes public if it isn't already.
+Not yet decided.
